@@ -1,30 +1,38 @@
-import { setAllJobs } from "@/redux/jobSlice"
-import { JOBS_API_END_POINT } from "@/utils/constant"
-import axios from "axios"
-import { useEffect } from "react"
-import { useDispatch, useSelector } from "react-redux"
-import { toast } from "sonner"
+import { setCompanies } from "@/redux/companySlice";
+import { COMPANY_API_END_POINT } from "@/utils/constant";
+import axios from "axios";
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { toast } from "sonner";
 
+const useGetAllCompany = () => {
+  const dispatch = useDispatch();
 
-const useGetAllJobs = () => {
-     const dispatch = useDispatch()
-     const { searchedQuery } = useSelector((store) => store.jobs);
-    useEffect(()=>{
-       const fetchAllJobs = async() =>{
-        try {
-             const res = await axios.get(`${JOBS_API_END_POINT}/get?keyword=${searchedQuery}`,{
-                withCredentials:true
-             });
-               dispatch(setAllJobs(res?.data?.job))
-            //  toast.success(res?.data?.message || "Get Jobs Successfully.")
-        } catch (error) {
-            toast.error(error.response.data.message || "Error")
-            console.log(error)
-        }
-       }
-       fetchAllJobs()
-    },[])
+  // useEffect(() => {
+  //   const fetchAllCompanies = async () => {
+  //     try {
+  //       const res = await axios.get(
+  //         `${COMPANY_API_END_POINT}/get`,
+  //         {
+  //           withCredentials: true,
+  //         }
+  //       );
 
-}
+  //       console.log("dekho iss",res?.data)
+  //       dispatch(setCompanies(res?.data?.companies));
 
-export default useGetAllJobs
+  //     } catch (error) {
+  //       console.log("Status:", error.message);
+  //       console.log("Error:", error.message);
+
+  //       toast.error(
+  //         error.response?.data?.message || "Something went wrong!"
+  //       );
+  //     }
+  //   };
+
+  //   fetchAllCompanies();
+  // }, [dispatch]);
+};
+
+export default useGetAllCompany;

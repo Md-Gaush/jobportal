@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import Navbar from "../shared/Navbar";
 import { Input } from "../ui/input";
@@ -7,17 +6,17 @@ import { RadioGroup } from "@/components/ui/radio-group";
 import { Button } from "../ui/button";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { USER_API_END_POINT } from "@/utils/constant";
 import { toast } from "sonner";
 import { useDispatch, useSelector } from "react-redux";
 import { setAuthUser, setLoading } from "@/redux/authSlice";
 import { Loader2 } from "lucide-react";
+import { USER_API_END_POINT } from "@/utils/constant";
 
 const Login = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user, loading } = useSelector((store) => store.auth);
-  const [isLoading,setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(false);
 
   const [input, setInput] = useState({
     email: "",
@@ -43,11 +42,12 @@ const Login = () => {
     }
 
     try {
-      setIsLoading(true)
+      setIsLoading(true);
       const res = await axios.post(`${USER_API_END_POINT}/login`, input, {
         withCredentials: true,
       });
 
+      console.log("dekho iss", res?.data);
       if (res?.data?.success) {
         dispatch(setAuthUser(res?.data?.user));
         toast.success(res?.data?.message);
@@ -56,17 +56,18 @@ const Login = () => {
       }
     } catch (error) {
       const message =
-        error?.response?.data?.message || error.message || "Something went wrong";
+        error?.response?.data?.message ||
+        error.message ||
+        "Something went wrong";
       toast.error(message);
-      console.log(error);
+      console.log("error",error);
     } finally {
-     setIsLoading(false)
+      setIsLoading(false);
     }
   };
 
   return (
     <div>
-    
       <div className="flex items-center justify-center max-w-7xl mx-auto">
         <form
           className="w-[90%] md:w-1/2  border border-gray-200 rounded-md p-4 my-10"
@@ -132,7 +133,6 @@ const Login = () => {
               Signup
             </Link>
           </span>
-
         </form>
       </div>
     </div>
@@ -140,5 +140,3 @@ const Login = () => {
 };
 
 export default Login;
-
-

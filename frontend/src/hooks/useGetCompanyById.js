@@ -12,7 +12,7 @@ const useGetCompanyById = (companyId) => {
     const fetchByIdCompanies = async () => {
       try {
         const res = await axios.get(`${COMPANY_API_END_POINT}/get/${companyId}`, {
-          withCredentials: true,
+          withCredentials: true
         });
        console.log("getbyidcomapny",res?.data?.company)
         dispatch(setSingleCompany(res?.data?.company));

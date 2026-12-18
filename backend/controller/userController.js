@@ -108,15 +108,18 @@ const login = async (req, res) => {
       role: user.role,
       profile: user.profile,
     };
-    return res
-      .status(200)
-      .cookie("token", token, {
-        maxAge: 1 * 24 * 60 * 60 * 1000,
-        httpOnly: true,
-        secure: false,
-        sameSite: "strict",
-      })
-      .json({ success: true, message: `welcome back ${user.fullname}`, user });
+    return res.status(200).cookie("token", token, {
+    maxAge: 24 * 60 * 60 * 1000,
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+    path: "/",
+  })
+  .json({
+    success: true,
+    message: `welcome back ${user.fullname}`,
+    user,
+  });
   } catch (error) {
     console.log(error);
   }

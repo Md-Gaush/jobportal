@@ -2,10 +2,13 @@ const jwt = require("jsonwebtoken")
 
 const isAuthenticate = async(req,res,next)=>{
     try {
+        console.log("All cookies:", req.cookies);
+         console.log("Cookie header:", req.headers.cookie);
         const token = req.cookies.token;
+        console.log("token",token)
         if(!token){
             return res.status(401).json({
-                message:"User Not Authenticated",
+                message:"User Not Authenticated!",
                 success:false
             })
         };

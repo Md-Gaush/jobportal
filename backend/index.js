@@ -15,7 +15,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 const corsOptions = {
-  origin: "http://localhost:5173", // ✅ correct
+  origin: ["http://localhost:5173","https://frontend-one-gray-55.vercel.app" ],// ✅ correct
   credentials: true,
 };
 

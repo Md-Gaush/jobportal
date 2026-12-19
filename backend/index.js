@@ -20,7 +20,7 @@ app.set("trust proxy", 1);
 app.use(cors({
   origin:[
     "http://localhost:5173",
-    "https://frontend-md-gaushs-projects.vercel.app/",
+    "https://frontend-one-gray-55.vercel.app",
   ],
   credentials: true,
 }));

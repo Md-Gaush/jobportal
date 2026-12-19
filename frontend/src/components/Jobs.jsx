@@ -13,8 +13,6 @@ const Jobs = () => {
   const [filteredJobs, setFilteredJobs] = useState([]);
   const navigate = useNavigate();
   
-console.log('yaha search quer dekhnahia ',searchedQuery)
-console.log('all job dekhnahai dekhnahia ',allJobs)
   useEffect(() => {
     if (searchedQuery && Object.keys(searchedQuery).length > 0) {
       const filtered = allJobs.filter((job) => {

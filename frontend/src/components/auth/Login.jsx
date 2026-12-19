@@ -47,7 +47,6 @@ const Login = () => {
         withCredentials: true,
       });
 
-      console.log("dekho iss", res?.data);
       if (res?.data?.success) {
         dispatch(setAuthUser(res?.data?.user));
         toast.success(res?.data?.message);

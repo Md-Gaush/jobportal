@@ -27,14 +27,14 @@ const FilterCard = () => {
   const dispatch = useDispatch();
 
   const handleChange = (filterType, value) => {
-    console.log("value",value)
+ 
     setSelectedFilters((prev) => ({
       ...prev,
       [filterType]: value,
     }));
   };
 
-  console.log("filter dekh rahe hai",selectedFilters)
+ 
 
   useEffect(() => {
     dispatch(setSearchedQuery(selectedFilters));

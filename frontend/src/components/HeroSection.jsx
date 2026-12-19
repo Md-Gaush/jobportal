@@ -12,7 +12,6 @@ const HeroSection = () => {
 
   const [query, setQuery] = useState("");
 
-  console.log("quer for browse search",query)
 
   const searchJobHandler = () => {
     dispatch(setSearchedQuery({

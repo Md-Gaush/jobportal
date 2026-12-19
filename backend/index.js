@@ -18,14 +18,14 @@ app.set("trust proxy", 1);
 
 // CORS
 app.use(cors({
-  origin:"http://localhost:5173",
+  origin:[
+    "http://localhost:5173",
+    "https://frontend-md-gaushs-projects.vercel.app/",
+  ],
   credentials: true,
 }));
 
-// [
-//   "http://localhost:5173",
-//   "https://frontend-one-gray-55.vercel.app",
-// ],
+
 
 app.get("/", (req, res) => {
   res.status(200).json({
